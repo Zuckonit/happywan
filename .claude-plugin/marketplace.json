@@ -1,0 +1,17 @@
+{
+  "name": "happywan-marketplace",
+  "owner": {
+    "name": "happywan-skill"
+  },
+  "metadata": {
+    "description": "All-in-One video generation with HappyWan API — generate, edit, and extend videos directly from your terminal or coding agent"
+  },
+  "plugins": [
+    {
+      "name": "happywan",
+      "description": "All-in-One video generation with HappyWan API — text-to-video, image-to-video, reference-to-video, video editing, and video extension",
+      "source": "./",
+      "version": "1.0.0"
+    }
+  ]
+}

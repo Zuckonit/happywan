@@ -1,0 +1,34 @@
+{
+  "name": "happywan-skill",
+  "version": "1.0.0",
+  "description": "Agent Skill & zero-dependency ESM CLI for HappyWan All-in-One video generation API (text-to-video, image-to-video, reference-to-video, video edit & extend)",
+  "type": "module",
+  "bin": {
+    "happywan": "./skills/happywan/scripts/happywan.mjs"
+  },
+  "files": [
+    "skills",
+    ".claude-plugin",
+    "happywan.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "happywan",
+    "video-generation",
+    "dashscope",
+    "bailian",
+    "agent-skill",
+    "claude-code",
+    "openclaw",
+    "cli"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

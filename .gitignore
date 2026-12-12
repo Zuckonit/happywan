@@ -1,0 +1,11 @@
+node_modules/
+output/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+.DS_Store
+.env
+.env.*

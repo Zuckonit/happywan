@@ -1,0 +1,25 @@
+{
+  "name": "happywan",
+  "description": "All-in-One video generation with HappyWan API — text-to-video, image-to-video (first/last frame), omni-modal reference-to-video, video editing, and video extension up to 45s with native audio",
+  "version": "1.0.0",
+  "license": "MIT",
+  "category": "media",
+  "keywords": [
+    "happywan",
+    "video-generation",
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "video-editing",
+    "video-extension",
+    "dashscope",
+    "bailian",
+    "aigc",
+    "视频生成",
+    "文生视频",
+    "图生视频",
+    "参考生视频",
+    "视频编辑",
+    "视频延长"
+  ]
+}
