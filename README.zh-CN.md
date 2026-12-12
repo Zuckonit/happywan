@@ -32,31 +32,40 @@
 
 ## 快速开始
 
-### 第一步：安装 Skill
+### 第一步：安装 Skill（及可选全局 CLI）
 
-**通过 `npx skills` 安装（推荐，兼容 Claude Code / OpenClaw / Cursor / Codex / Antigravity 等）：**
+**1) 通过 `npx skills` 一键安装（推荐，兼容 Claude Code / OpenClaw / Cursor / Codex / Antigravity 等）：**
 
 ```bash
-# 从 Git 仓库安装
-npx skills add <owner>/happywan-skill
+# 安装到当前项目
+npx skills add Zuckonit/happywan
 
-# 或从本地目录安装
-npx skills add /path/to/happywan-skill
+# 或全局安装（所有项目可用）
+npx skills add Zuckonit/happywan -g
 ```
 
-**Claude Code 手动安装：**
+**2) 作为 Claude Code 插件安装（可选）：**
 
-```bash
-cp -r /path/to/happywan-skill/skills/happywan ~/.claude/skills/happywan
+```text
+/plugin marketplace add Zuckonit/happywan
+/plugin install happywan@happywan-marketplace
 ```
 
-**可选：将 CLI 链接为全局 `happywan` 命令：**
+**3) 全局安装 `happywan` CLI 命令（可选）：**
 
 ```bash
-cd /path/to/happywan-skill
+# 直接从 GitHub 安装
+npm install -g git+https://github.com/Zuckonit/happywan.git
+
+# 或克隆到本地后 link
+git clone https://github.com/Zuckonit/happywan.git
+cd happywan
 npm link
+
 happywan --help
 ```
+
+> **提示：** 不全局安装 CLI 也可以直接使用，Skill 内置脚本可通过 `node <skill-dir>/scripts/happywan.mjs` 直接运行。
 
 ### 第二步：配置 Endpoint 与 AK
 
@@ -147,7 +156,7 @@ happywan submit -p "测试提示词" -d 5 --dry-run
 ## 目录结构
 
 ```text
-happywan-skill/
+happywan/
 ├── .claude-plugin/
 │   ├── marketplace.json
 │   └── plugin.json

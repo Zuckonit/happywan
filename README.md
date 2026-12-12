@@ -32,31 +32,40 @@ HappyWan Skill packages the [HappyWan Video Generation API](https://docs.bailian
 
 ## Quick Start
 
-### Step 1 — Install the Skill
+### Step 1 — Install the Skill (and Optional CLI)
 
-**Via `npx skills` (Recommended — supports Claude Code, OpenClaw, Cursor, Codex, Antigravity, etc.):**
+**1) Install Skill via `npx skills` (Recommended — supports Claude Code, OpenClaw, Cursor, Codex, Antigravity, etc.):**
 
 ```bash
-# Install from your Git repository
-npx skills add <owner>/happywan-skill
+# Install into current project
+npx skills add Zuckonit/happywan
 
-# Or install directly from a local clone
-npx skills add /path/to/happywan-skill
+# Or install globally for all projects
+npx skills add Zuckonit/happywan -g
 ```
 
-**Manual install for Claude Code:**
+**2) Install as a Claude Code Plugin (Optional):**
 
-```bash
-cp -r /path/to/happywan-skill/skills/happywan ~/.claude/skills/happywan
+```text
+/plugin marketplace add Zuckonit/happywan
+/plugin install happywan@happywan-marketplace
 ```
 
-**Optional — Link CLI globally:**
+**3) Install `happywan` CLI globally (Optional):**
 
 ```bash
-cd /path/to/happywan-skill
+# Install directly from GitHub
+npm install -g git+https://github.com/Zuckonit/happywan.git
+
+# Or clone and link locally
+git clone https://github.com/Zuckonit/happywan.git
+cd happywan
 npm link
+
 happywan --help
 ```
+
+> **Note:** Even without installing the global `happywan` command, your agent (or you) can run the bundled script directly with `node <skill-dir>/scripts/happywan.mjs`.
 
 ### Step 2 — Configure Endpoint & AK
 
@@ -147,7 +156,7 @@ happywan submit -p "Test prompt" -d 5 --dry-run
 ## Repository Structure
 
 ```text
-happywan-skill/
+happywan/
 ├── .claude-plugin/
 │   ├── marketplace.json
 │   └── plugin.json
