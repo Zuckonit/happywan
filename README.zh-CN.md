@@ -138,7 +138,7 @@ happywan submit -p "测试提示词" -d 5 --dry-run
 
 | CLI 参数 | 请求体字段 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `-m, --model` | `model` | `happywan` | `happywan` / `happywan-prime` / `happywan-prime-us` |
+| `-m, --model` | `model` | `happywan` | `happywan` |
 | `-p, --prompt` / `--prompt-file` | `input.prompt` | - | 文本提示词（最多 25000 字符），与 `media` 至少填一项 |
 | `--first-frame` / `--last-frame` | `input.media[]` | - | 首帧/尾帧图像（URL 或本地图片 ≤30 MB），与 `reference_*` 互斥 |
 | `--ref-image` / `--ref-video` / `--ref-audio` | `input.media[]` | - | 可重复传入（≤50 图、≤10 视频、≤10 音频），图片/音频支持本地转 Base64 |

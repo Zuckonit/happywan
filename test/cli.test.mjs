@@ -132,7 +132,7 @@ test('buildSynthesisPayload supports full official parameters and local file bas
     await fs.writeFile(imgPath, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a]));
 
     const { payload } = await buildSynthesisPayload({
-      model: 'happywan-prime',
+      model: 'happywan',
       prompt: '一只小猫在屋顶奔跑',
       firstFrame: imgPath,
       lastFrame: 'https://example.com/end.webp',
@@ -146,7 +146,7 @@ test('buildSynthesisPayload supports full official parameters and local file bas
       watermark: true,
     });
 
-    assert.equal(payload.model, 'happywan-prime');
+    assert.equal(payload.model, 'happywan');
     assert.equal(payload.input.prompt, '一只小猫在屋顶奔跑');
     assert.equal(payload.input.media.length, 2);
     assert.equal(payload.input.media[0].type, 'first_frame');
@@ -169,6 +169,15 @@ test('buildSynthesisPayload supports full official parameters and local file bas
 });
 
 test('validation rejects mutually exclusive frame + reference media and invalid edit constraints', async () => {
+  await assert.rejects(
+    () =>
+      buildSynthesisPayload({
+        model: 'happywan-prime',
+        prompt: 'test',
+      }),
+    /不支持的模型/
+  );
+
   await assert.rejects(
     () =>
       buildSynthesisPayload({
@@ -211,6 +220,37 @@ test('validation rejects mutually exclusive frame + reference media and invalid 
   );
   assert.equal(payload.parameters.ratio, 'adaptive');
   assert.equal(payload.parameters.duration, -1);
+});
+
+test('relay nested error format is extracted cleanly', async () => {
+  const mockFetch = async () =>
+    new Response(
+      JSON.stringify({
+        innerRequestId: 'req-relay-403',
+        error: { type: 'Forbidden', message: '没有当前模型的访问权限' },
+      }),
+      { status: 403, headers: { 'content-type': 'application/json' } }
+    );
+
+  const io = createCaptureIo(mockFetch);
+  const code = await runCli(
+    [
+      'submit',
+      '--endpoint',
+      'https://relay.example.com/api/v1',
+      '--ak',
+      'sk-test',
+      '-m',
+      'custom-model',
+      '--no-validate',
+      '-p',
+      'test',
+    ],
+    io
+  );
+  assert.equal(code, 1);
+  assert.match(io.getErr(), /403 Forbidden.*没有当前模型的访问权限/);
+  assert.match(io.getErr(), /Request ID: req-relay-403/);
 });
 
 test('dry-run outputs exact request using user-supplied endpoint without calling fetch', async () => {

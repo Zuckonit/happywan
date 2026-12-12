@@ -37,12 +37,14 @@ async function parseJsonResponse(res) {
   }
 
   if (!res.ok) {
-    const code = data?.code || data?.output?.code || `HTTP_${res.status}`;
+    const code =
+      data?.code || data?.output?.code || data?.error?.type || data?.error?.code || `HTTP_${res.status}`;
     const msg =
       data?.message ||
       data?.output?.message ||
+      data?.error?.message ||
       (text ? text.slice(0, 500) : res.statusText || 'Unknown error');
-    const requestId = data?.request_id;
+    const requestId = data?.request_id || data?.innerRequestId;
     throw new ApiError(`API 请求失败 (${res.status} ${code}): ${msg}`, {
       status: res.status,
       code,

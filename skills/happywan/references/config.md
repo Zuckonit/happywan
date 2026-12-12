@@ -48,7 +48,7 @@ happywan config path
 | :--- | :--- | :--- | :--- |
 | `endpoint` | `base-url`, `baseUrl` | `http://...` or `https://...` | *(required)* |
 | `ak` | `api-key`, `apiKey` | non-empty string | *(required)* |
-| `model` | - | `happywan`, `happywan-prime`, `happywan-prime-us` | `happywan` |
+| `model` | - | `happywan` | `happywan` |
 | `resolution` | - | `480P`, `720P`, `1080P` | `1080P` |
 | `ratio` | - | `adaptive`, `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` | `adaptive` |
 | `duration` | - | `-1` (smart) or integer `[2, 45]` | `-1` |

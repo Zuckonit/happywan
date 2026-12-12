@@ -7,7 +7,7 @@
 
 ### Model & Input
 
-- `-m, --model <name>`: `happywan` (default), `happywan-prime`, `happywan-prime-us`.
+- `-m, --model <name>`: `happywan` (default).
 - `-p, --prompt <text>`: Text prompt (max 25,000 chars). At least one of `prompt` or `media` is required.
 - `--prompt-file <path>`: Read prompt text from a UTF-8 file.
 - `--first-frame <url|path>`: Starting frame image (max 1). Supports HTTP/HTTPS/OSS URL, `data:` URI, or local image file (auto-encoded to Base64, ≤30 MB).

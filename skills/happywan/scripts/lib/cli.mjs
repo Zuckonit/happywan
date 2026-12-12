@@ -190,7 +190,7 @@ function getHelpText() {
   download | dl <task_id> 下载已完成任务的视频（及尾帧图）
 
 提交/生成参数:
-  -m, --model <name>             模型名称: happywan (默认) | happywan-prime | happywan-prime-us
+  -m, --model <name>             模型名称: happywan (默认)
   -p, --prompt <text>            文本提示词（最多 25000 字符，与媒体参数至少填一项）
       --prompt-file <path>       从文本文件读取提示词
       --first-frame <url|path>   首帧图像（支持 HTTP/HTTPS/OSS URL、data URI 或本地图片）

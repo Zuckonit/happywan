@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { DEFAULT_MODEL } from './config.mjs';
 
-export const VALID_MODELS = ['happywan', 'happywan-prime', 'happywan-prime-us'];
+export const VALID_MODELS = ['happywan'];
 export const VALID_TASK_TYPES = ['auto', 'reference', 'edit', 'extend'];
 export const VALID_RESOLUTIONS = ['480P', '720P', '1080P'];
 export const VALID_RATIOS = ['adaptive', '21:9', '16:9', '4:3', '1:1', '3:4', '9:16'];
@@ -140,8 +140,8 @@ export async function buildSynthesisPayload(opts, config = {}) {
   // 1. Model
   const model = (opts.model || config.model || DEFAULT_MODEL).trim();
   if (validate && !VALID_MODELS.includes(model)) {
-    warnings.push(
-      `模型 "${model}" 不在官方已知列表 (${VALID_MODELS.join(', ')}) 中，将原样透传给接口。`
+    throw new Error(
+      `不支持的模型 "${model}"，当前仅支持: ${VALID_MODELS.join(', ')}（如需强制透传请加 --no-validate）`
     );
   }
 

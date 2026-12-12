@@ -138,7 +138,7 @@ happywan submit -p "Test prompt" -d 5 --dry-run
 
 | Flag | API Field | Default | Allowed Values |
 | :--- | :--- | :--- | :--- |
-| `-m, --model` | `model` | `happywan` | `happywan`, `happywan-prime`, `happywan-prime-us` |
+| `-m, --model` | `model` | `happywan` | `happywan` |
 | `-p, --prompt` / `--prompt-file` | `input.prompt` | - | Up to 25,000 characters |
 | `--first-frame` / `--last-frame` | `input.media[]` | - | URL, `data:` URI, or local image (≤30 MB) |
 | `--ref-image` / `--ref-video` / `--ref-audio` | `input.media[]` | - | Repeatable (≤50 images, ≤10 videos, ≤10 audios) |

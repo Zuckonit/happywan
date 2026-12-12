@@ -147,8 +147,12 @@ export function coerceConfigValue(key, rawValue) {
   const str = String(rawValue).trim();
   switch (key) {
     case 'ak':
-    case 'model':
       if (!str) throw new Error(`配置项 ${key} 不能为空`);
+      return str;
+    case 'model':
+      if (str !== DEFAULT_MODEL) {
+        throw new Error(`model 当前仅支持 ${DEFAULT_MODEL}，当前值: ${str}`);
+      }
       return str;
     case 'endpoint':
       if (!/^https?:\/\//i.test(str)) {
